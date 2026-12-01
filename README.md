@@ -1,20 +1,35 @@
-# rnsfec — tower-level error correction for RNS (FHE-style) polynomial data
+# rnsfec — a measured boundary study of tower-level correction for RNS (FHE-style) data
 
 [![CI](https://github.com/acidtone613/rnsfec/actions/workflows/ci.yml/badge.svg)](https://github.com/acidtone613/rnsfec/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-A research codec. It treats an RNS polynomial stack — n towers (limbs) × N columns — as an
-RRNS codeword per column: redundant towers added by base extension let you **detect, locate
-and repair** corrupted towers, including whole-tower/device loss, in data you cannot simply
-recompute (stored evaluation keys, ciphertexts at rest, cross-device transfers), and the code
-**survives column-wise linear operations** (add, sub, small scalars, permutations) without
-decoding.
+An RNS polynomial stack — n towers (limbs) × N columns — read as an RRNS codeword per column:
+redundant towers added by base extension, so corrupted towers can be **detected, located and
+repaired**, including whole-tower/device loss, in data you cannot simply recompute (stored
+evaluation keys, ciphertexts at rest, cross-device transfers). The code **survives column-wise
+linear operations** (add, sub, small scalars, permutations) without decoding.
 
-> Status: working prototype, 73 tests, measured boundaries. **Not** a compute-path protector
-> (per-operator checksums are far cheaper for detection — see docs/COVERAGE.md), **not** wired
-> to a real FHE library yet (30-bit towers only), and the novelty claim is now narrowed and stated
-> against the literature (docs/LITERATURE.md; gate 1 closed).
+This repository is the measurement of where that holds and where it stops. It is not a new code —
+redundant-residue correction is classical — and not the first scheme to protect stored FHE data with
+redundancy. What is recorded here is the boundary, the costs, and the cases where a plain checksum is
+the better tool. Novelty questions are answered in [docs/LITERATURE.md](docs/LITERATURE.md), not on
+this page.
+
+> Status: working prototype, 73 tests, boundaries measured. Not integrated with a real FHE library
+> (30-bit towers only) and no end-to-end evaluation yet — see the gates below.
+
+## What this is not
+* **Not a novel code.** RRNS correction with redundant moduli is 1970s work (Mandelbaum 1972;
+  Barsi–Maestrini). The construction here is the classical one, applied at tower granularity.
+* **Not new for stored FHE data in general.** X-Cipher erasure-codes whole ciphertext columns across
+  servers and keeps its codewords through homomorphic addition; ReliaFHE reports sub-1% checksum
+  parity for storage. Both are read in `docs/LITERATURE.md` along with what still differs.
+* **Not a compute-path protector.** Exact detection costs ~100–150× a per-tower checksum verify here,
+  and the code is destroyed by NTT and pointwise products — a re-encode is needed after them
+  (`docs/COVERAGE.md`).
+* **Not integrated.** 30-bit towers, no OpenFHE tower import/export, one CPU core, and Python call
+  overhead still dominates `correct`.
 
 ## Quick start
 ```bash
@@ -61,7 +76,7 @@ tests/       exhaustive on tiny moduli (every word of the space), big-int oracle
 experiments/ boundary, storage, linear, cost, amplification, guarantee   docs/  DESIGN COVERAGE LITERATURE RESULTS
 ```
 
-## Headline results (docs/RESULTS.md)
+## What was measured (docs/RESULTS.md)
 * r=2 (19% overhead): any single whole tower dead or garbage → exact recovery, no hint needed;
   2 known-dead towers → exact recovery. **Two unknown-bad towers in one column are not guaranteed to
   be flagged:** correcting 1 leaves no guaranteed detection of 2, and a bounded-distance decoder can
@@ -76,19 +91,23 @@ experiments/ boundary, storage, linear, cost, amplification, guarantee   docs/  
   product and NTT (0.000), with the drift identified exactly as ⌊XY/Q⌋·Q.
 * Cost: exact detection is ≈ 100× (r=2) to ≈ 150× (r=4) a per-tower checksum verify
   (2.7–3.7 ms vs 25 µs at N=4096, L=16) — use checksums to *detect*, this to *repair*.
+* The 19%/31% buys repair. For context, the published alternatives are TMR at >200% overhead with
+  recovery, and SECDED ECC at 12.5% correcting single bits only — those are Rajagede & Solihin's
+  measurements, quoted in `docs/LITERATURE.md`, not re-run here.
 
 ## Gates before more investment
-1. ~~Read ReliaFHE and the memory-fault paper's mitigation section~~ — **closed**, see
-   docs/LITERATURE.md. The gap survives, but as a refutation of ReliaFHE's "RRNS is incompatible with
-   FHE" claim, not as silence. Remaining step: get ReliaFHE's storage-protection section.
+1. Read ReliaFHE's storage-protection section (the paper's RRNS passage is already quoted and
+   answered in `docs/LITERATURE.md`; the storage design itself is still unread).
 2. Wide-word port (50–60-bit towers, 128-bit mulmod) and an OpenFHE tower import/export adapter.
 3. Batch all candidate sets into single array operations (Python overhead is now the main cost of
    `correct`); an algebraic syndrome decoder looks unlikely for residue codes (the lift wraps around,
    so syndromes are not linear); per-word CRC → erasure marking.
 4. End-to-end: fault-inject real ciphertext/key storage, compare against DRAM-ECC-equivalent and
    replication baselines on overhead and recovery.
-Kill criterion: if (1) shows tower-level correction is already standard, or (4) shows no regime where
-repair beats "detect + refetch from a replica" on cost, stop and write up the boundary results alone.
+
+Kill criterion, unchanged and still live: if (1) shows tower-level correction is already standard, or
+(4) shows no regime where repair beats "detect + refetch from a replica" on cost, stop and write up
+the boundary results alone.
 
 ## Compatibility
 CPython 3.11 and 3.12, NumPy 1.26 and 2.x, one CPU core, no compiled extensions. Reduced residue
