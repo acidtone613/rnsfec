@@ -1,0 +1,35 @@
+
+=== L=16 info + 1 guard + r=2 redundant towers  (storage overhead 18.8%, corrects 1 unknown-bad or 2 known-bad towers per column; flagging of up to 1 unknown-bad towers is guaranteed)
+scenario                                        RRNS rec/det/silent    checksum-only detects
+3-bit burst x1    (single word)                  20/ 0/ 0 of 20           20/20 (repairs 0)
+3-bit burst x16   (sparse upsets)                18/ 2/ 0 of 20           20/20 (repairs 0)
+3-bit burst x128  (dense upsets)                  0/20/ 0 of 20           20/20 (repairs 0)
+1 tower garbage   (unknown which)                20/ 0/ 0 of 20           20/20 (repairs 0)
+1 tower zeroed    (known: erasure)               20/ 0/ 0 of 20           20/20 (repairs 0)
+2 towers garbage  (unknown which)                 0/20/ 0 of 20           20/20 (repairs 0)
+2 towers dead     (known: erasures)              20/ 0/ 0 of 20           20/20 (repairs 0)
+64-column chunk garbage in one tower             20/ 0/ 0 of 20           20/20 (repairs 0)
+
+=== L=16 info + 1 guard + r=3 redundant towers  (storage overhead 25.0%, corrects 1 unknown-bad or 3 known-bad towers per column; flagging of up to 2 unknown-bad towers is guaranteed)
+scenario                                        RRNS rec/det/silent    checksum-only detects
+3-bit burst x1    (single word)                  20/ 0/ 0 of 20           20/20 (repairs 0)
+3-bit burst x16   (sparse upsets)                15/ 5/ 0 of 20           20/20 (repairs 0)
+3-bit burst x128  (dense upsets)                  0/20/ 0 of 20           20/20 (repairs 0)
+1 tower garbage   (unknown which)                20/ 0/ 0 of 20           20/20 (repairs 0)
+1 tower zeroed    (known: erasure)               20/ 0/ 0 of 20           20/20 (repairs 0)
+2 towers garbage  (unknown which)                 0/20/ 0 of 20           20/20 (repairs 0)
+2 towers dead     (known: erasures)              20/ 0/ 0 of 20           20/20 (repairs 0)
+64-column chunk garbage in one tower             20/ 0/ 0 of 20           20/20 (repairs 0)
+
+=== L=16 info + 1 guard + r=4 redundant towers  (storage overhead 31.2%, corrects 2 unknown-bad or 4 known-bad towers per column; flagging of up to 2 unknown-bad towers is guaranteed)
+scenario                                        RRNS rec/det/silent    checksum-only detects
+3-bit burst x1    (single word)                  20/ 0/ 0 of 20           20/20 (repairs 0)
+3-bit burst x16   (sparse upsets)                20/ 0/ 0 of 20           20/20 (repairs 0)
+3-bit burst x128  (dense upsets)                 16/ 4/ 0 of 20           20/20 (repairs 0)
+1 tower garbage   (unknown which)                20/ 0/ 0 of 20           20/20 (repairs 0)
+1 tower zeroed    (known: erasure)               20/ 0/ 0 of 20           20/20 (repairs 0)
+2 towers garbage  (unknown which)                20/ 0/ 0 of 20           20/20 (repairs 0)
+2 towers dead     (known: erasures)              20/ 0/ 0 of 20           20/20 (repairs 0)
+64-column chunk garbage in one tower             20/ 0/ 0 of 20           20/20 (repairs 0)
+
+baselines: no protection -> every row above is SILENT;  3x replication -> 200% overhead.

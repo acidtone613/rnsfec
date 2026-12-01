@@ -1,0 +1,45 @@
+
+N=4096, L=16, guard=1, r=2   (storage overhead 18.8%)
+  plain add of two towers sets (L towers)          0.444 ms       1.0x plain add
+  protected add (n towers, code kept)              0.606 ms       1.4x plain add
+  encode (base extension)                          7.459 ms      16.8x plain add
+  detect, fast path (bound=M)                      2.771 ms       6.2x plain add
+  detect, fast path (bound=Q, as Protected)        2.823 ms       6.4x plain add
+  detect, MRS path                                 7.664 ms      17.2x plain add
+  checksum, compute sums (protect)                 0.014 ms       0.0x plain add
+  checksum, verify (bad_towers)                    0.023 ms       0.1x plain add
+  correct, 1 faulty column (fast decoder)          4.115 ms       9.3x plain add
+  correct, 1 faulty column (MRS reference)        11.856 ms      26.7x plain add
+  correct, 1024 cols, one bad tower (fast)         5.429 ms      12.2x plain add
+  correct, 1024 cols, one bad tower (MRS ref)     19.920 ms      44.8x plain add
+  correct, whole tower garbage (fast, cold)       19.762 ms      44.5x plain add
+  correct, whole tower garbage (fast, warm)        6.463 ms      14.5x plain add
+  correct, whole tower garbage (MRS reference)    83.705 ms     188.4x plain add
+  correct, strict full scan (MRS reference)       28.252 ms      63.6x plain add
+  -> exact detect = 125x checksum verify, MRS path = 2.7x slower than exact detect
+  -> correct, 1024 cols, one bad tower: fast decoder 3.7x faster than the MRS reference
+  -> dead tower of unknown location: warm hints 3.1x faster than cold
+
+N=4096, L=16, guard=1, r=4   (storage overhead 31.2%)
+  plain add of two towers sets (L towers)          0.444 ms       1.0x plain add
+  protected add (n towers, code kept)              0.819 ms       1.8x plain add
+  encode (base extension)                          9.083 ms      20.4x plain add
+  detect, fast path (bound=M)                      4.538 ms      10.2x plain add
+  detect, fast path (bound=Q, as Protected)        3.850 ms       8.7x plain add
+  detect, MRS path                                 8.324 ms      18.7x plain add
+  checksum, compute sums (protect)                 0.015 ms       0.0x plain add
+  checksum, verify (bad_towers)                    0.025 ms       0.1x plain add
+  correct, 1 faulty column (fast decoder)          5.502 ms      12.4x plain add
+  correct, 1 faulty column (MRS reference)        13.376 ms      30.1x plain add
+  correct, 1024 cols, one bad tower (fast)         5.928 ms      13.3x plain add
+  correct, 1024 cols, one bad tower (MRS ref)     20.553 ms      46.3x plain add
+  correct, whole tower garbage (fast, cold)       23.249 ms      52.3x plain add
+  correct, whole tower garbage (fast, warm)        9.246 ms      20.8x plain add
+  correct, whole tower garbage (MRS reference)    95.693 ms     215.3x plain add
+  correct, strict full scan (MRS reference)      166.976 ms     375.8x plain add
+  correct, 1024 cols x 2 bad towers (fast)       132.685 ms     298.6x plain add
+  correct, 1024 cols x 2 bad towers (MRS reference)   568.305 ms    1278.9x plain add
+  -> exact detect = 156x checksum verify, MRS path = 2.2x slower than exact detect
+  -> correct, 1024 cols, one bad tower: fast decoder 3.5x faster than the MRS reference
+  -> correct, 1024 cols x 2 bad towers: fast decoder 4.3x faster than the MRS reference
+  -> dead tower of unknown location: warm hints 2.5x faster than cold

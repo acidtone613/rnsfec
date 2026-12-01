@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "ruff==0.16.10"
+      - run: ruff check .
+      - run: ruff format --check .
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {python: "3.11", numpy: "1.26.*"}   # declared floor
+          - {python: "3.12", numpy: "1.26.*"}
+          - {python: "3.12", numpy: ""}         # latest NumPy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install -e ".[dev]" ${{ matrix.numpy != '' && format('"numpy=={0}"', matrix.numpy) || '' }}
+      - run: python -m pytest tests -q
+      - name: experiments still run (smoke)
+        run: |
+          python experiments/exp_boundary.py > /dev/null
+          python experiments/exp_guarantee.py 2000 > /dev/null

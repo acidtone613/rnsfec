@@ -1,0 +1,25 @@
+40-step chains (acc += c * fresh, c < 1000), N=512, L=12; faults hit distinct columns
+
+ r faults        where   recovered  detected  silent   max headroom renormalisations
+ 2      0     distinct          30         0       0   0
+ 2      1     distinct          30         0       0   0
+ 2      5     distinct          30         0       0   0
+ 2     20     distinct          30         0       0   0
+ 2      2  same column           3        27       0   0
+ 4      0     distinct          30         0       0   0
+ 4      1     distinct          30         0       0   0
+ 4      5     distinct          30         0       0   0
+ 4     20     distinct          30         0       0   0
+ 4      2  same column          30         0       0   0
+
+same, but c < 2^20: lifts outgrow the guard tower, so the chain renormalises (and repairs) mid-way
+
+ r faults        where   recovered  detected  silent   max headroom renormalisations
+ 2      0     distinct          30         0       0   29
+ 2      5     distinct          30         0       0   28
+ 2     20     distinct          30         0       0   29
+ 2      2  same column          30         0       0   29
+ 4      0     distinct          30         0       0   29
+ 4      5     distinct          30         0       0   30
+ 4     20     distinct          30         0       0   30
+ 4      2  same column          30         0       0   29

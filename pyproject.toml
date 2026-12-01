@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rnsfec"
+version = "0.1.0"
+description = "Tower-level error-correcting codec for RNS/FHE polynomial data (research prototype)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "James" }]
+requires-python = ">=3.11"
+keywords = [
+    "residue-number-system",
+    "fully-homomorphic-encryption",
+    "error-correcting-codes",
+    "redundant-residues",
+    "fault-tolerance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/acidtone613/rnsfec"
+Repository = "https://github.com/acidtone613/rnsfec"
+Issues = "https://github.com/acidtone613/rnsfec/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["rnsfec"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "RUF"]
+# Long lines are deliberate: experiments and docs print hand-aligned result tables.
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

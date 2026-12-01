@@ -1,0 +1,3 @@
+single bit flip in one 30-bit residue of a 480-bit coefficient (500 flips):
+  median |ΔX|/Q = 0.260   fraction with |ΔX| > Q/1000 = 1.000
+  (a flipped low bit of a plain integer would change it by ~2^-480 relative)

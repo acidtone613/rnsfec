@@ -1,0 +1,14 @@
+N=256, L=6, guard=1, redundant=2   (fraction of columns still valid codewords)
+
+  PRESERVED   add (a+b)                                 1.000
+  PRESERVED   sub (a-b)                                 1.000
+  PRESERVED   scalar mult by 12345                      1.000
+  PRESERVED   column permutation (rotation-like)        1.000
+  BROKEN      pointwise product a*b (EWM)               0.000
+  BROKEN      NTT of every tower                        0.000
+  RESTORED    INTT(NTT(a))  (round trip)                1.000
+  BROKEN      polynomial product INTT(NTT a * NTT b)    0.000
+
+drift of redundant/guard towers after a pointwise product == floor(XY/Q)*Q (mod t): True
+=> every ciphertext multiplication / NTT-domain product / key switch needs a re-encode;
+   the codec protects data BETWEEN those operations, not the operations.
