@@ -13,8 +13,8 @@ decoding.
 
 > Status: working prototype, 73 tests, measured boundaries. **Not** a compute-path protector
 > (per-operator checksums are far cheaper for detection — see docs/COVERAGE.md), **not** wired
-> to a real FHE library yet (30-bit towers only), and the novelty question is unresolved
-> (docs/LITERATURE.md).
+> to a real FHE library yet (30-bit towers only), and the novelty claim is now narrowed and stated
+> against the literature (docs/LITERATURE.md; gate 1 closed).
 
 ## Quick start
 ```bash
@@ -78,7 +78,9 @@ experiments/ boundary, storage, linear, cost, amplification, guarantee   docs/  
   (2.7–3.7 ms vs 25 µs at N=4096, L=16) — use checksums to *detect*, this to *repair*.
 
 ## Gates before more investment
-1. Read ReliaFHE and the memory-fault paper's mitigation section; confirm the gap or retire the claim.
+1. ~~Read ReliaFHE and the memory-fault paper's mitigation section~~ — **closed**, see
+   docs/LITERATURE.md. The gap survives, but as a refutation of ReliaFHE's "RRNS is incompatible with
+   FHE" claim, not as silence. Remaining step: get ReliaFHE's storage-protection section.
 2. Wide-word port (50–60-bit towers, 128-bit mulmod) and an OpenFHE tower import/export adapter.
 3. Batch all candidate sets into single array operations (Python overhead is now the main cost of
    `correct`); an algebraic syndrome decoder looks unlikely for residue codes (the lift wraps around,
